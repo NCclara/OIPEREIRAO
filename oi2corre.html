@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>oii linda gatinha</title>
+
+    <style>
+        body{
+            background-color:rgb(51, 70, 153);
+            margin: 0;
+            padding: 0;
+        }
+
+        .painel{
+            margin: 40px auto;
+            background-color: aliceblue;
+            width: 90%;
+            max-width: 500px;
+            min-height: 450px;
+            border-radius: 20px;
+            text-align: center;
+            padding: 30px;
+            font-family: cursive;
+        }
+
+        #sim{
+            height: 40px;
+            width: 60px;
+            background-color: rgb(31, 101, 167);
+            border: 2px solid white;
+            border-radius: 10px;
+            color: azure;
+            margin-right: 20px;
+        }
+
+        #nao{
+            position: relative; /* começa no lugar certinho */
+            height: 40px;
+            width: 60px;
+            background-color: rgb(31, 101, 167);
+            border: 2px solid white;
+            border-radius: 10px;
+            color: azure;
+        }
+
+        /* POPUP COM GIF */
+        .popup{
+            display: none; /* escondido no início */
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.6);
+            justify-content: center;
+            align-items: center;
+        }
+
+        .popup-content{
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            text-align: center;
+            width: 90%;
+            max-width: 300px;
+        }
+
+        .popup-content img{
+            width: 100%;
+            border-radius: 10px;
+        }
+
+        .fechar{
+            margin-top: 15px;
+            padding: 8px 20px;
+            background-color: rgb(31, 101, 167);
+            color: white;
+            border: none;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="painel">
+        <h1>Oii gatinha</h1>
+        <h2>Quer sair comigo?</h2>
+
+        <button id="sim" onclick="abrirPopup()">Sim!</button>
+        <button id="nao" onmouseover="fuja()">Não!</button>
+
+        <img src="https://i.pinimg.com/originals/5b/d3/61/5bd361e1ad618f8e5c79ed19e737e0b7.gif" 
+             alt="" width="200">
+    </div>
+
+    <!-- POPUP -->
+    <div class="popup" id="popup">
+        <div class="popup-content">
+            <img src="https://i.pinimg.com/originals/f6/5e/35/f65e357cd4542fe749b784430dde5669.gif" alt="">
+            <button class="fechar" onclick="fecharPopup()">Fechar</button>
+        </div>
+    </div>
+
+    <script>
+
+        function abrirPopup(){
+            document.getElementById("popup").style.display = "flex";
+        }
+
+        function fecharPopup(){
+            document.getElementById("popup").style.display = "none";
+        }
+
+        function fuja(){
+            var botaoNao = document.getElementById("nao");
+
+            /* só vira absoluto quando começar a fugir */
+            botaoNao.style.position = "absolute";
+
+            var larguraJanela = window.innerWidth;
+            var alturaJanela = window.innerHeight;
+
+            var maxX = larguraJanela - botaoNao.offsetWidth;
+            var maxY = alturaJanela - botaoNao.offsetHeight;
+
+            var aleatorioX = Math.floor(Math.random() * maxX);
+            var aleatorioY = Math.floor(Math.random() * maxY);
+
+            botaoNao.style.left = aleatorioX + "px";
+            botaoNao.style.top = aleatorioY + "px";
+        }
+
+    </script>
+
+</body>
+</html>
